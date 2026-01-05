@@ -1,0 +1,309 @@
+:root {
+    --soft-pink: #fce4ec;
+    --deep-pink: #f06292;
+    --soft-gray: #f5f5f5;
+    --text-gray: #757575;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Hide default cursor for our custom one */
+}
+
+body {
+    background-color: var(--soft-gray);
+    font-family: 'Crimson Pro', serif;
+    color: var(--text-gray);
+    overflow: hidden; /* Keeps the vibe contained and peaceful */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Custom Cursor */
+.cursor {
+    width: 12px;
+    height: 12px;
+    background: var(--deep-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    transition: transform 0.1s ease;
+    opacity: 0.6;
+}
+
+/* Navigation */
+nav {
+    margin-top: 40px;
+    z-index: 10;
+}
+
+nav button {
+    background: none;
+    border: none;
+    margin: 0 15px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    letter-spacing: 1px;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav button:hover {
+    color: var(--deep-pink);
+    transform: translateY(-2px);
+}
+
+nav button::after {
+    content: '';
+    width: 0;
+    height: 1px;
+    background: var(--deep-pink);
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav button:hover::after {
+    width: 100%;
+}
+
+/* Page Transitions */
+.page {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 500px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.8s ease-in-out;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    top: 50%;
+}
+
+/* Artistic Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--deep-pink);
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.thought-item {
+    margin: 20px 0;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--soft-pink);
+    padding-bottom: 10px;
+    transition: 0.4s;
+}
+
+.thought-item:hover {
+    color: var(--deep-pink);
+    padding-left: 10px;
+}
+
+/* Background Animations */
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    background: var(--soft-pink);
+    filter: blur(80px);
+    border-radius: 50%;
+    animation: float 20s infinite alternate;
+}
+
+.blob-1 { width: 300px; height: 300px; top: -50px; left: -50px; opacity: 0.5; }
+.blob-2 { width: 400px; height: 400px; bottom: -100px; right: -50px; opacity: 0.3; }
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(50px, 100px); }
+}
+
+.heart-icon {
+    font-size: 2rem;
+    color: var(--soft-pink);
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.5; }
+}
+/* تنسيق الحاوية الخاصة بالرسالة */
+.message-container {
+    margin-top: 25px;
+    padding: 20px;
+    position: relative;
+}
+
+/* التنسيق الأساسي للبرجراف */
+.special-text {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #888; /* رمادي ناعم */
+    font-family: 'Crimson Pro', serif;
+    letter-spacing: 0.5px;
+    animation: fadeInUp 2s ease-out forwards;
+}
+
+/* تزيين الجملة الثانية (you mean everything) */
+.special-text span {
+    display: block;
+    font-family: 'Dancing Script', cursive; /* خط فني */
+    color: var(--deep-pink); /* اللون الوردي اللي اخترناه */
+    font-size: 1.8rem;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeInColor 3s ease-in forwards 1s; /* تظهر بتأخير بسيط */
+    text-shadow: 2px 2px 4px rgba(240, 98, 146, 0.1);
+}
+
+/* إضافة أيقونات صغيرة حول الكلام (اختياري) */
+.special-text::before {
+    content: '“';
+    font-size: 3rem;
+    color: var(--soft-pink);
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    opacity: 0.5;
+}
+
+/* تأثير ظهور الكلام من الأسفل للأعلى بنعومة */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* تأثير ظهور اللون الوردي */
+@keyframes fadeInColor {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* تأثير الـ Hover لما تلمس الكلام بالماوس */
+.special-text:hover {
+    letter-spacing: 1.5px;
+    transition: all 0.5s ease;
+    color: #555;
+}
+.special-text .Love {
+    display: block;
+    font-family: 'Dancing Script', cursive; /* خط فني */
+    color: var(--deep-pink); /* اللون الوردي اللي اخترناه */
+    font-size: 1.8rem;
+    margin-top: 10px;
+    opacity: 0;
+    animation: fadeInColor 3s ease-in forwards 1s; /* تظهر بتأخير بسيط */
+    text-shadow: 2px 2px 4px rgba(240, 98, 146, 0.1);
+}
+.Love {
+    display: block; /* يخليها في سطر لوحدها كأنها إمضاء */
+    margin-top: 15px; /* مسافة بسيطة بينها وبين الكلام اللي فوقها */
+    font-family: 'Dancing Script', cursive; /* الخط الفني اللي بيشبه الكتابة اليدوية */
+    font-size: 2.2rem; /* حجم كبير وواضح */
+    color: #f06292; /* اللون الوردي العميق */
+    text-align: center;
+    position: relative;
+    transition: all 0.5s ease; /* عشان الحركة تكون ناعمة */
+    cursor: pointer;
+    text-shadow: 2px 2px 10px rgba(240, 98, 146, 0.2); /* توهج خفيف */
+}
+
+/* إضافة خطين صغيرين حول الكلمة لإعطائها شكل فني */
+.Love::before, .Love::after {
+    content: ' — ';
+    color: #fce4ec; /* وردي فاتح جداً */
+    font-size: 1.5rem;
+    vertical-align: middle;
+}
+
+/* تأثير عند مرور الماوس (Hover) */
+.Love:hover {
+    transform: scale(1.1) rotate(-2deg); /* تكبر وتميل شوية كأنها مرسومة */
+    color: #d81b60; /* لون أغمق سنة عند اللمس */
+    text-shadow: 0 0 15px rgba(240, 98, 146, 0.5)
+}
+/* حاوية القلوب */
+.heart-rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* عشان القلوب متغطيش على الزراير */
+    z-index: 0; /* تكون خلف الكلام */
+    overflow: hidden;
+}
+
+/* شكل القلب الواحد */
+.falling-heart {
+    position: absolute;
+    color: #f06292; /* لون القلوب */
+    opacity: 0.6;
+    font-size: 1.5rem;
+    user-select: none;
+    animation: fall linear forwards;
+}
+
+/* أنيميشن السقوط */
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}

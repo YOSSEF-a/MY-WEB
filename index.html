@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Loshy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400&family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="cursor"></div>
+
+    <div class="heart-rain-container" id="heartRain"></div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('about')">About Me</button>
+        <button onclick="showPage('thoughts')">Thoughts</button>
+    </nav>
+
+    <main id="content-area">
+        <section id="home" class="page active">
+            <div class="glass-card">
+                <h1 class="fade-in">Welcome, My Loshy.</h1>
+                <div class="message-container">
+                    <p class="special-text">
+                        I want to tell you that you don't just mean a lot to me, <br>
+                        <span class="highlight">you mean everything to me.</span>
+                    </p>
+                </div>
+                <div class="heart-icon">♥</div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <div class="glass-card">
+                <h2>Behind the Words</h2>
+                <p class="about-p">
+                    I always feel love for you and seek your happiness. 
+                    I would do anything to see you happy because you are the best thing that ever happened to me.
+                </p>
+                <span class="Love">I Love You <small>♥</small></span>
+            </div>
+        </section>
+
+        <section id="thoughts" class="page">
+            <div class="glass-card">
+                <h2>Soft Echoes</h2>
+                <div class="thought-item">"All that occupies my mind and heart right now is one thing, and that is you."</div>
+                <div class="thought-item">"You're not just a friend or someone; you're the most important part of my life."</div>
+                <div class="thought-item">"Every time I talk to you, I feel warmth and reassurance. I don't know how you do this, but you're incredibly good at it."</div>
+            </div>
+        </section>
+    </main>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <script>
+        // 1. وظيفة التنقل بين الصفحات
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // 2. حركة الماوس المخصص
+        const cursor = document.querySelector('.cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // 3. كود مطر القلوب (Heart Rain)
+        function createHeart() {
+            const container = document.getElementById('heartRain');
+            if(!container) return;
+
+            const heart = document.createElement('div');
+            heart.innerHTML = '♥';
+            heart.classList.add('falling-heart');
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10 + 'px';
+            heart.style.fontSize = size;
+            const duration = Math.random() * 5 + 3 + 's';
+            heart.style.animationDuration = duration;
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, parseFloat(duration) * 1000);
+        }
+
+        // إنشاء قلب جديد كل 300 مللي ثانية
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
